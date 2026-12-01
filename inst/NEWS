@@ -42,18 +42,30 @@ CHANGELOG miceadds
 
 
 
+
+
 --------------------------------------------------------------------------
-VERSIONS miceadds 3.21  |  2026-08-07  |  Last: miceadds 3.21-6
+VERSIONS miceadds 3.22  |  2026-12-01  |  Last: miceadds 3.22-2
 --------------------------------------------------------------------------
  
-FIXED * fixed a bug in data processing internal in mice.impute.ml.lmer()
-        (reported by @gemurray-ps in Github issue #32 and Katie Gwinell)
-
+XXX   * 
 
 DATA  * ---
 EXAMP * ---
 
 
+
+--------------------------------------------------------------------------
+VERSIONS miceadds 3.21  |  2026-11-30  |  Last: miceadds 3.21-8
+--------------------------------------------------------------------------
+ 
+FIXED * fixed a bug in data processing internal in mice.impute.ml.lmer()
+        (reported by @gemurray-ps in Github issue #32 and Katie Gwinell)
+FIXED * fixed a bug in drawing random effects for multilevel imputations
+        (Github issues #33 and #34)
+
+DATA  * ---
+EXAMP * ---
 
 ------------------------------------------------------------------------
 VERSIONS miceadds 3.20  |  2026-05-28  |  Last: miceadds 3.20-10

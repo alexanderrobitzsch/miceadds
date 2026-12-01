@@ -1,8 +1,8 @@
 Package: miceadds
 Type: Package
 Title: Some Additional Multiple Imputation Functions, Especially for 'mice'
-Version: 3.21-6
-Date: 2026-08-07 14:06:53
+Version: 3.22-2
+Date: 2026-12-01 07:49:21
 Authors@R: 
     c(person(given = "Alexander",
                         family = "Robitzsch",
