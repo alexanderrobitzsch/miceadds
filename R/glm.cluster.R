@@ -9,15 +9,16 @@ glm.cluster <- function( data, formula, cluster, weights=NULL, subset=NULL,
 {
 
     #- handle subset
-    pos <- parent.frame()
     res <- lm_cluster_subset(data=data, cluster=cluster, weights=weights,
-                    subset=subset, pos=pos)
+                    subset=subset)
     data <- res$data
     cluster <- res$cluster
-    wgt__ <- res$wgt__
 
     #-- fit generalized linear model
-    mod <- stats::glm( data=data, formula=formula, weights=wgt__, family=family)
+    mod <- eval(substitute(
+        stats::glm( data=data, formula=formula, weights=model_weights, family=family),
+        list(model_weights=res$weights)
+    ))
 
     #-- adjust standard errors
     vcov2 <- lm_cluster_compute_vcov(mod=mod, cluster=cluster, data=data)

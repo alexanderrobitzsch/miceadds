@@ -22,15 +22,16 @@ lm.cluster <- function( data, formula, cluster, weights=NULL, subset=NULL )
     }
 
     #- handle subset
-    pos <- parent.frame()
     res <- lm_cluster_subset(data=data, cluster=cluster, weights=weights,
-                    subset=subset, pos=pos)
+                    subset=subset)
     data <- res$data
     cluster <- res$cluster
-    wgt__ <- res$wgt__
 
     #-- fit linear model
-    mod <- stats::lm( data=data, formula=formula, weights=wgt__)
+    mod <- eval(substitute(
+        stats::lm( data=data, formula=formula, weights=model_weights),
+        list(model_weights=res$weights)
+    ))
 
     #-- compute standard errors
     vcov2 <- lm_cluster_compute_vcov(mod=mod, cluster=cluster, data=data)
